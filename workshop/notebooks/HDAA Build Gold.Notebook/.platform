@@ -1,0 +1,12 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Notebook",
+    "displayName": "HDAA Build Gold",
+    "description": "Synthetic HDAA educational workshop; live validation pending."
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "b75717b4-177c-502d-a5b4-b859ae6fc6bf"
+  }
+}

@@ -1,0 +1,643 @@
+{
+  "contract_version": "hdaa-gold-v1",
+  "data_kind": "SYNTHETIC_TRAINING",
+  "clinical_readiness": "PROVISIONAL_DOMAIN_REVIEW_REQUIRED",
+  "schema_parameter": "resolved_gold_schema",
+  "as_of_parameter": "resolved_as_of",
+  "source_binding": "Single schema-enabled Lakehouse; resolve endpoint/OneLake at runtime",
+  "tables": [
+    {
+      "name": "dim_patient",
+      "entity_name": "dim_patient",
+      "schema_binding": "resolved_gold_schema",
+      "storage_mode": "directLake",
+      "include_in_model": true,
+      "grain": "One synthetic OMOP person; age at fixed as-of.",
+      "key": "person_id",
+      "columns": [
+        {
+          "name": "person_id",
+          "source_column": "person_id",
+          "logical_type": "int64",
+          "spark_type": "integer",
+          "nullable": true,
+          "model_data_type": "Int64",
+          "hidden": true,
+          "summarize_by": "none",
+          "description": "person_id: One synthetic OMOP person; age at fixed as-of. See hdaa-gold-v1 clinical definitions."
+        },
+        {
+          "name": "gender_concept_id",
+          "source_column": "gender_concept_id",
+          "logical_type": "int64",
+          "spark_type": "integer",
+          "nullable": true,
+          "model_data_type": "Int64",
+          "hidden": true,
+          "summarize_by": "none",
+          "description": "gender_concept_id: One synthetic OMOP person; age at fixed as-of. See hdaa-gold-v1 clinical definitions."
+        },
+        {
+          "name": "birth_date",
+          "source_column": "birth_date",
+          "logical_type": "date",
+          "spark_type": "date",
+          "nullable": true,
+          "model_data_type": "DateTime",
+          "hidden": true,
+          "summarize_by": "none",
+          "description": "birth_date: One synthetic OMOP person; age at fixed as-of. See hdaa-gold-v1 clinical definitions."
+        },
+        {
+          "name": "age_years",
+          "source_column": "age_years",
+          "logical_type": "int64",
+          "spark_type": "integer",
+          "nullable": true,
+          "model_data_type": "Int64",
+          "hidden": true,
+          "summarize_by": "none",
+          "description": "age_years: One synthetic OMOP person; age at fixed as-of. See hdaa-gold-v1 clinical definitions."
+        },
+        {
+          "name": "age_band",
+          "source_column": "age_band",
+          "logical_type": "string",
+          "spark_type": "string",
+          "nullable": true,
+          "model_data_type": "String",
+          "hidden": false,
+          "summarize_by": "none",
+          "description": "age_band: One synthetic OMOP person; age at fixed as-of. See hdaa-gold-v1 clinical definitions."
+        }
+      ]
+    },
+    {
+      "name": "dim_date",
+      "entity_name": "dim_date",
+      "schema_binding": "resolved_gold_schema",
+      "storage_mode": "directLake",
+      "include_in_model": true,
+      "grain": "One contiguous calendar date.",
+      "key": "calendar_date",
+      "columns": [
+        {
+          "name": "calendar_date",
+          "source_column": "calendar_date",
+          "logical_type": "date",
+          "spark_type": "date",
+          "nullable": true,
+          "model_data_type": "DateTime",
+          "hidden": false,
+          "summarize_by": "none",
+          "description": "calendar_date: One contiguous calendar date. See hdaa-gold-v1 clinical definitions."
+        },
+        {
+          "name": "calendar_year",
+          "source_column": "calendar_year",
+          "logical_type": "int64",
+          "spark_type": "integer",
+          "nullable": true,
+          "model_data_type": "Int64",
+          "hidden": false,
+          "summarize_by": "none",
+          "description": "calendar_year: One contiguous calendar date. See hdaa-gold-v1 clinical definitions."
+        },
+        {
+          "name": "month_number",
+          "source_column": "month_number",
+          "logical_type": "int64",
+          "spark_type": "integer",
+          "nullable": true,
+          "model_data_type": "Int64",
+          "hidden": false,
+          "summarize_by": "none",
+          "description": "month_number: One contiguous calendar date. See hdaa-gold-v1 clinical definitions."
+        },
+        {
+          "name": "year_month",
+          "source_column": "year_month",
+          "logical_type": "string",
+          "spark_type": "string",
+          "nullable": true,
+          "model_data_type": "String",
+          "hidden": false,
+          "summarize_by": "none",
+          "description": "year_month: One contiguous calendar date. See hdaa-gold-v1 clinical definitions."
+        }
+      ]
+    },
+    {
+      "name": "fact_diabetes",
+      "entity_name": "fact_diabetes",
+      "schema_binding": "resolved_gold_schema",
+      "storage_mode": "directLake",
+      "include_in_model": true,
+      "grain": "One living adult ever-T2D person at as-of, eligible or not.",
+      "key": "person_id",
+      "columns": [
+        {
+          "name": "person_id",
+          "source_column": "person_id",
+          "logical_type": "int64",
+          "spark_type": "integer",
+          "nullable": true,
+          "model_data_type": "Int64",
+          "hidden": true,
+          "summarize_by": "none",
+          "description": "person_id: One living adult ever-T2D person at as-of, eligible or not. See hdaa-gold-v1 clinical definitions."
+        },
+        {
+          "name": "as_of_date",
+          "source_column": "as_of_date",
+          "logical_type": "date",
+          "spark_type": "date",
+          "nullable": true,
+          "model_data_type": "DateTime",
+          "hidden": true,
+          "summarize_by": "none",
+          "description": "as_of_date: One living adult ever-T2D person at as-of, eligible or not. See hdaa-gold-v1 clinical definitions."
+        },
+        {
+          "name": "eligible_flag",
+          "source_column": "eligible_flag",
+          "logical_type": "int64",
+          "spark_type": "integer",
+          "nullable": true,
+          "model_data_type": "Int64",
+          "hidden": true,
+          "summarize_by": "none",
+          "description": "eligible_flag: One living adult ever-T2D person at as-of, eligible or not. See hdaa-gold-v1 clinical definitions."
+        },
+        {
+          "name": "measurement_id",
+          "source_column": "measurement_id",
+          "logical_type": "int64",
+          "spark_type": "integer",
+          "nullable": true,
+          "model_data_type": "Int64",
+          "hidden": true,
+          "summarize_by": "none",
+          "description": "measurement_id: One living adult ever-T2D person at as-of, eligible or not. See hdaa-gold-v1 clinical definitions."
+        },
+        {
+          "name": "latest_hba1c_date",
+          "source_column": "latest_hba1c_date",
+          "logical_type": "date",
+          "spark_type": "date",
+          "nullable": true,
+          "model_data_type": "DateTime",
+          "hidden": true,
+          "summarize_by": "none",
+          "description": "latest_hba1c_date: One living adult ever-T2D person at as-of, eligible or not. See hdaa-gold-v1 clinical definitions."
+        },
+        {
+          "name": "latest_hba1c_percent",
+          "source_column": "latest_hba1c_percent",
+          "logical_type": "double",
+          "spark_type": "double",
+          "nullable": true,
+          "model_data_type": "Double",
+          "hidden": true,
+          "summarize_by": "none",
+          "description": "latest_hba1c_percent: One living adult ever-T2D person at as-of, eligible or not. See hdaa-gold-v1 clinical definitions."
+        },
+        {
+          "name": "missing_result_flag",
+          "source_column": "missing_result_flag",
+          "logical_type": "int64",
+          "spark_type": "integer",
+          "nullable": true,
+          "model_data_type": "Int64",
+          "hidden": true,
+          "summarize_by": "none",
+          "description": "missing_result_flag: One living adult ever-T2D person at as-of, eligible or not. See hdaa-gold-v1 clinical definitions."
+        },
+        {
+          "name": "controlled_flag",
+          "source_column": "controlled_flag",
+          "logical_type": "int64",
+          "spark_type": "integer",
+          "nullable": true,
+          "model_data_type": "Int64",
+          "hidden": true,
+          "summarize_by": "none",
+          "description": "controlled_flag: One living adult ever-T2D person at as-of, eligible or not. See hdaa-gold-v1 clinical definitions."
+        }
+      ]
+    },
+    {
+      "name": "fact_encounter",
+      "entity_name": "fact_encounter",
+      "schema_binding": "resolved_gold_schema",
+      "storage_mode": "directLake",
+      "include_in_model": true,
+      "grain": "One raw OMOP visit starting on/before as-of, all visit types.",
+      "key": "visit_occurrence_id",
+      "columns": [
+        {
+          "name": "visit_occurrence_id",
+          "source_column": "visit_occurrence_id",
+          "logical_type": "int64",
+          "spark_type": "integer",
+          "nullable": true,
+          "model_data_type": "Int64",
+          "hidden": true,
+          "summarize_by": "none",
+          "description": "visit_occurrence_id: One raw OMOP visit starting on/before as-of, all visit types. See hdaa-gold-v1 clinical definitions."
+        },
+        {
+          "name": "person_id",
+          "source_column": "person_id",
+          "logical_type": "int64",
+          "spark_type": "integer",
+          "nullable": true,
+          "model_data_type": "Int64",
+          "hidden": true,
+          "summarize_by": "none",
+          "description": "person_id: One raw OMOP visit starting on/before as-of, all visit types. See hdaa-gold-v1 clinical definitions."
+        },
+        {
+          "name": "visit_concept_id",
+          "source_column": "visit_concept_id",
+          "logical_type": "int64",
+          "spark_type": "integer",
+          "nullable": true,
+          "model_data_type": "Int64",
+          "hidden": true,
+          "summarize_by": "none",
+          "description": "visit_concept_id: One raw OMOP visit starting on/before as-of, all visit types. See hdaa-gold-v1 clinical definitions."
+        },
+        {
+          "name": "visit_start_date",
+          "source_column": "visit_start_date",
+          "logical_type": "date",
+          "spark_type": "date",
+          "nullable": true,
+          "model_data_type": "DateTime",
+          "hidden": true,
+          "summarize_by": "none",
+          "description": "visit_start_date: One raw OMOP visit starting on/before as-of, all visit types. See hdaa-gold-v1 clinical definitions."
+        },
+        {
+          "name": "visit_end_date",
+          "source_column": "visit_end_date",
+          "logical_type": "date",
+          "spark_type": "date",
+          "nullable": true,
+          "model_data_type": "DateTime",
+          "hidden": true,
+          "summarize_by": "none",
+          "description": "visit_end_date: One raw OMOP visit starting on/before as-of, all visit types. See hdaa-gold-v1 clinical definitions."
+        },
+        {
+          "name": "los_days",
+          "source_column": "los_days",
+          "logical_type": "int64",
+          "spark_type": "integer",
+          "nullable": true,
+          "model_data_type": "Int64",
+          "hidden": true,
+          "summarize_by": "none",
+          "description": "los_days: One raw OMOP visit starting on/before as-of, all visit types. See hdaa-gold-v1 clinical definitions."
+        }
+      ]
+    },
+    {
+      "name": "fact_inpatient_episode",
+      "entity_name": "fact_inpatient_episode",
+      "schema_binding": "resolved_gold_schema",
+      "storage_mode": "directLake",
+      "include_in_model": true,
+      "grain": "One completed merged inpatient episode, all patients/ages.",
+      "key": "episode_id",
+      "columns": [
+        {
+          "name": "person_id",
+          "source_column": "person_id",
+          "logical_type": "int64",
+          "spark_type": "integer",
+          "nullable": true,
+          "model_data_type": "Int64",
+          "hidden": true,
+          "summarize_by": "none",
+          "description": "person_id: One completed merged inpatient episode, all patients/ages. See hdaa-gold-v1 clinical definitions."
+        },
+        {
+          "name": "episode_id",
+          "source_column": "episode_id",
+          "logical_type": "int64",
+          "spark_type": "integer",
+          "nullable": true,
+          "model_data_type": "Int64",
+          "hidden": true,
+          "summarize_by": "none",
+          "description": "episode_id: One completed merged inpatient episode, all patients/ages. See hdaa-gold-v1 clinical definitions."
+        },
+        {
+          "name": "admission_date",
+          "source_column": "admission_date",
+          "logical_type": "date",
+          "spark_type": "date",
+          "nullable": true,
+          "model_data_type": "DateTime",
+          "hidden": true,
+          "summarize_by": "none",
+          "description": "admission_date: One completed merged inpatient episode, all patients/ages. See hdaa-gold-v1 clinical definitions."
+        },
+        {
+          "name": "discharge_date",
+          "source_column": "discharge_date",
+          "logical_type": "date",
+          "spark_type": "date",
+          "nullable": true,
+          "model_data_type": "DateTime",
+          "hidden": true,
+          "summarize_by": "none",
+          "description": "discharge_date: One completed merged inpatient episode, all patients/ages. See hdaa-gold-v1 clinical definitions."
+        },
+        {
+          "name": "source_visit_count",
+          "source_column": "source_visit_count",
+          "logical_type": "int64",
+          "spark_type": "long",
+          "nullable": true,
+          "model_data_type": "Int64",
+          "hidden": true,
+          "summarize_by": "none",
+          "description": "source_visit_count: One completed merged inpatient episode, all patients/ages. See hdaa-gold-v1 clinical definitions."
+        },
+        {
+          "name": "next_admission_date",
+          "source_column": "next_admission_date",
+          "logical_type": "date",
+          "spark_type": "date",
+          "nullable": true,
+          "model_data_type": "DateTime",
+          "hidden": true,
+          "summarize_by": "none",
+          "description": "next_admission_date: One completed merged inpatient episode, all patients/ages. See hdaa-gold-v1 clinical definitions."
+        },
+        {
+          "name": "eligible_flag",
+          "source_column": "eligible_flag",
+          "logical_type": "int64",
+          "spark_type": "integer",
+          "nullable": true,
+          "model_data_type": "Int64",
+          "hidden": true,
+          "summarize_by": "none",
+          "description": "eligible_flag: One completed merged inpatient episode, all patients/ages. See hdaa-gold-v1 clinical definitions."
+        },
+        {
+          "name": "los_days",
+          "source_column": "los_days",
+          "logical_type": "int64",
+          "spark_type": "integer",
+          "nullable": true,
+          "model_data_type": "Int64",
+          "hidden": true,
+          "summarize_by": "none",
+          "description": "los_days: One completed merged inpatient episode, all patients/ages. See hdaa-gold-v1 clinical definitions."
+        },
+        {
+          "name": "readmitted_flag",
+          "source_column": "readmitted_flag",
+          "logical_type": "int64",
+          "spark_type": "integer",
+          "nullable": true,
+          "model_data_type": "Int64",
+          "hidden": true,
+          "summarize_by": "none",
+          "description": "readmitted_flag: One completed merged inpatient episode, all patients/ages. See hdaa-gold-v1 clinical definitions."
+        }
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "name": "patient_to_fact_diabetes",
+      "one_table": "dim_patient",
+      "one_column": "person_id",
+      "many_table": "fact_diabetes",
+      "many_column": "person_id",
+      "cardinality": "oneToMany",
+      "cross_filter_direction": "single",
+      "active": true
+    },
+    {
+      "name": "patient_to_fact_encounter",
+      "one_table": "dim_patient",
+      "one_column": "person_id",
+      "many_table": "fact_encounter",
+      "many_column": "person_id",
+      "cardinality": "oneToMany",
+      "cross_filter_direction": "single",
+      "active": true
+    },
+    {
+      "name": "patient_to_fact_inpatient_episode",
+      "one_table": "dim_patient",
+      "one_column": "person_id",
+      "many_table": "fact_inpatient_episode",
+      "many_column": "person_id",
+      "cardinality": "oneToMany",
+      "cross_filter_direction": "single",
+      "active": true
+    },
+    {
+      "name": "calendar_to_fact_diabetes",
+      "one_table": "dim_date",
+      "one_column": "calendar_date",
+      "many_table": "fact_diabetes",
+      "many_column": "as_of_date",
+      "cardinality": "oneToMany",
+      "cross_filter_direction": "single",
+      "active": true
+    },
+    {
+      "name": "calendar_to_fact_encounter",
+      "one_table": "dim_date",
+      "one_column": "calendar_date",
+      "many_table": "fact_encounter",
+      "many_column": "visit_start_date",
+      "cardinality": "oneToMany",
+      "cross_filter_direction": "single",
+      "active": true
+    },
+    {
+      "name": "calendar_to_fact_inpatient_episode",
+      "one_table": "dim_date",
+      "one_column": "calendar_date",
+      "many_table": "fact_inpatient_episode",
+      "many_column": "discharge_date",
+      "cardinality": "oneToMany",
+      "cross_filter_direction": "single",
+      "active": true
+    }
+  ],
+  "measures": [
+    {
+      "name": "Patient Count",
+      "table": "dim_patient",
+      "expression": "COALESCE(COUNTROWS('dim_patient'), 0)",
+      "format_string": "#,##0",
+      "description": "All synthetic persons; calendar filters do not change this dimension count.",
+      "display_folder": "HDAA KPIs",
+      "reference_query": "Q01"
+    },
+    {
+      "name": "Encounter Count",
+      "table": "fact_encounter",
+      "expression": "COALESCE(COUNTROWS('fact_encounter'), 0)",
+      "format_string": "#,##0",
+      "description": "All raw OMOP visits selected by visit-start date, not merged episodes.",
+      "display_folder": "HDAA KPIs",
+      "reference_query": "Q02"
+    },
+    {
+      "name": "30-Day Readmission Rate",
+      "table": "fact_inpatient_episode",
+      "expression": "DIVIDE(SUM('fact_inpatient_episode'[readmitted_flag]), SUM('fact_inpatient_episode'[eligible_flag]))",
+      "format_string": "0.0%",
+      "description": "Eligible completed merged inpatient episodes, all patients, by discharge date. Complete 30-day observation; death through day 30 excluded; blank if denominator zero.",
+      "display_folder": "HDAA KPIs",
+      "reference_query": "Q03"
+    },
+    {
+      "name": "HbA1c Control",
+      "table": "fact_diabetes",
+      "expression": "DIVIDE(SUM('fact_diabetes'[controlled_flag]), SUM('fact_diabetes'[eligible_flag]))",
+      "format_string": "0.0%",
+      "description": "Eligible adult living T2D snapshot with latest valid HbA1c <8%; missing eligible results remain in denominator; blank if denominator zero.",
+      "display_folder": "HDAA KPIs",
+      "reference_query": "Q04"
+    },
+    {
+      "name": "Average LOS",
+      "table": "fact_inpatient_episode",
+      "expression": "AVERAGE('fact_inpatient_episode'[los_days])",
+      "format_string": "0.0 \"days\"",
+      "description": "Mean calendar days of completed merged inpatient episodes by discharge date, including readmission-ineligible episodes. Same-day stay is zero.",
+      "display_folder": "HDAA KPIs",
+      "reference_query": "Q05"
+    },
+    {
+      "name": "Adult T2D Count",
+      "table": "fact_diabetes",
+      "expression": "COALESCE(COUNTROWS('fact_diabetes'), 0)",
+      "format_string": "#,##0",
+      "description": "All living adult ever-T2D persons in the selected as-of snapshot.",
+      "display_folder": "QA",
+      "reference_query": "Q06"
+    },
+    {
+      "name": "Eligible Diabetes Count",
+      "table": "fact_diabetes",
+      "expression": "COALESCE(SUM('fact_diabetes'[eligible_flag]), 0)",
+      "format_string": "#,##0",
+      "description": "Snapshot patients with one observation interval spanning all 365 dates.",
+      "display_folder": "QA",
+      "reference_query": "Q04"
+    },
+    {
+      "name": "Controlled Diabetes Count",
+      "table": "fact_diabetes",
+      "expression": "COALESCE(SUM('fact_diabetes'[controlled_flag]), 0)",
+      "format_string": "#,##0",
+      "description": "Eligible snapshot patients with latest valid percent HbA1c strictly below 8.",
+      "display_folder": "QA",
+      "reference_query": "Q04"
+    },
+    {
+      "name": "Missing Eligible HbA1c Count",
+      "table": "fact_diabetes",
+      "expression": "COALESCE(CALCULATE(SUM('fact_diabetes'[missing_result_flag]), KEEPFILTERS('fact_diabetes'[eligible_flag] = 1)), 0)",
+      "format_string": "#,##0",
+      "description": "Eligible snapshot persons lacking a valid in-window standard percent HbA1c.",
+      "display_folder": "QA",
+      "reference_query": "Q04"
+    },
+    {
+      "name": "Eligible Inpatient Episode Count",
+      "table": "fact_inpatient_episode",
+      "expression": "COALESCE(SUM('fact_inpatient_episode'[eligible_flag]), 0)",
+      "format_string": "#,##0",
+      "description": "Completed index episodes with full 30-day observation and no death through follow-up.",
+      "display_folder": "QA",
+      "reference_query": "Q03"
+    },
+    {
+      "name": "Readmission Count",
+      "table": "fact_inpatient_episode",
+      "expression": "COALESCE(SUM('fact_inpatient_episode'[readmitted_flag]), 0)",
+      "format_string": "#,##0",
+      "description": "Eligible index episodes with next inpatient admission in days 1 through 30.",
+      "display_folder": "QA",
+      "reference_query": "Q03"
+    }
+  ],
+  "date_table": {
+    "table": "dim_date",
+    "column": "calendar_date",
+    "calendar_filter_does_not_filter_patient_count": true
+  },
+  "excluded_tables": [
+    {
+      "name": "gold_build_manifest",
+      "include_in_model": false,
+      "grain": "One successfully sealed Gold build",
+      "columns": [
+        {
+          "name": "contract_version",
+          "logical_type": "string",
+          "spark_type": "string",
+          "nullable": true
+        },
+        {
+          "name": "as_of_date",
+          "logical_type": "string",
+          "spark_type": "string",
+          "nullable": true
+        },
+        {
+          "name": "fingerprint",
+          "logical_type": "string",
+          "spark_type": "string",
+          "nullable": true
+        },
+        {
+          "name": "status",
+          "logical_type": "string",
+          "spark_type": "string",
+          "nullable": true
+        },
+        {
+          "name": "manifest_json",
+          "logical_type": "string",
+          "spark_type": "string",
+          "nullable": true
+        }
+      ]
+    }
+  ],
+  "synonyms": {
+    "HbA1c": [
+      "A1c",
+      "glycated hemoglobin"
+    ],
+    "T2D": [
+      "type 2 diabetes"
+    ],
+    "LOS": [
+      "length of stay"
+    ]
+  },
+  "agent_scope": "Aggregate-only; prefer explicit model measures; clarify relative dates.",
+  "report_required_measures": [
+    "Patient Count",
+    "HbA1c Control",
+    "30-Day Readmission Rate"
+  ],
+  "live_validation_status": "NOT_VERIFIED"
+}

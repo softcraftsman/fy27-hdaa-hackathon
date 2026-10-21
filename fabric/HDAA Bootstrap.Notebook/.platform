@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Notebook",
+    "displayName": "HDAA Bootstrap"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "5c591a01-966f-544e-af69-836b18f9f3f8"
+  }
+}

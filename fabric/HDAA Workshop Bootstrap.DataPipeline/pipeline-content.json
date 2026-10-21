@@ -1,0 +1,67 @@
+{
+  "properties": {
+    "concurrency": 1,
+    "parameters": {
+      "config_json": {
+        "type": "String",
+        "defaultValue": ""
+      }
+    },
+    "activities": [
+      {
+        "name": "Prepare_release",
+        "type": "TridentNotebook",
+        "dependsOn": [],
+        "policy": {
+          "timeout": "0.08:00:00",
+          "retry": 0,
+          "retryIntervalInSeconds": 30,
+          "secureInput": true,
+          "secureOutput": true
+        },
+        "typeProperties": {
+          "notebookId": "5c591a01-966f-544e-af69-836b18f9f3f8",
+          "workspaceId": "00000000-0000-0000-0000-000000000000",
+          "parameters": {
+            "config_json": {
+              "value": {
+                "value": "@pipeline().parameters.config_json",
+                "type": "Expression"
+              },
+              "type": "string"
+            }
+          }
+        }
+      },
+      {
+        "name": "Build_and_validate_workshop",
+        "type": "TridentNotebook",
+        "dependsOn": [
+          {
+            "activity": "Prepare_release",
+            "dependencyConditions": [
+              "Succeeded"
+            ]
+          }
+        ],
+        "policy": {
+          "timeout": "0.08:00:00",
+          "retry": 0,
+          "retryIntervalInSeconds": 30,
+          "secureInput": true,
+          "secureOutput": true
+        },
+        "typeProperties": {
+          "notebookId": {
+            "value": "@json(activity('Prepare_release').output.result.exitValue).worker",
+            "type": "Expression"
+          },
+          "workspaceId": {
+            "value": "@json(activity('Prepare_release').output.result.exitValue).workspace",
+            "type": "Expression"
+          }
+        }
+      }
+    ]
+  }
+}

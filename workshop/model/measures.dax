@@ -1,0 +1,39 @@
+// Paste each definition separately with New measure in the browser.
+// Use exact physical table names. Set formats and descriptions from README.md.
+
+Patient Count = COALESCE(COUNTROWS('dim_patient'), 0)
+
+Encounter Count = COALESCE(COUNTROWS('fact_encounter'), 0)
+
+30-Day Readmission Rate =
+DIVIDE(
+    SUM('fact_inpatient_episode'[readmitted_flag]),
+    SUM('fact_inpatient_episode'[eligible_flag])
+)
+
+HbA1c Control =
+DIVIDE(
+    SUM('fact_diabetes'[controlled_flag]),
+    SUM('fact_diabetes'[eligible_flag])
+)
+
+Average LOS = AVERAGE('fact_inpatient_episode'[los_days])
+
+Adult T2D Count = COALESCE(COUNTROWS('fact_diabetes'), 0)
+
+Eligible Diabetes Count = COALESCE(SUM('fact_diabetes'[eligible_flag]), 0)
+
+Controlled Diabetes Count = COALESCE(SUM('fact_diabetes'[controlled_flag]), 0)
+
+Missing Eligible HbA1c Count =
+COALESCE(
+    CALCULATE(
+        SUM('fact_diabetes'[missing_result_flag]),
+        KEEPFILTERS('fact_diabetes'[eligible_flag] = 1)
+    ),
+    0
+)
+
+Eligible Inpatient Episode Count = COALESCE(SUM('fact_inpatient_episode'[eligible_flag]), 0)
+
+Readmission Count = COALESCE(SUM('fact_inpatient_episode'[readmitted_flag]), 0)

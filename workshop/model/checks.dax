@@ -1,0 +1,29 @@
+// Optional DAX query view, if available in the event tenant. Run each EVALUATE separately.
+// Otherwise build a browser report table with these measures; no local tool required.
+EVALUATE
+ROW(
+    "Patient Count", [Patient Count],
+    "Encounter Count", [Encounter Count],
+    "30-Day Readmission Rate", [30-Day Readmission Rate],
+    "HbA1c Control", [HbA1c Control],
+    "Average LOS", [Average LOS],
+    "Missing Eligible HbA1c Count", [Missing Eligible HbA1c Count]
+)
+
+EVALUATE
+SUMMARIZECOLUMNS(
+    'dim_patient'[age_band],
+    "Adult T2D Count", [Adult T2D Count],
+    "Eligible Diabetes", [Eligible Diabetes Count],
+    "HbA1c Control", [HbA1c Control]
+)
+ORDER BY 'dim_patient'[age_band]
+
+// A date selection that excludes 2026-10-01 removes the diabetes snapshot,
+// but does NOT remove patients from the patient dimension.
+EVALUATE
+CALCULATETABLE(
+    ROW("Patient Count", [Patient Count],
+        "Adult T2D Count", [Adult T2D Count], "HbA1c Control", [HbA1c Control]),
+    TREATAS({DATE(2026,9,1)}, 'dim_date'[calendar_date])
+)

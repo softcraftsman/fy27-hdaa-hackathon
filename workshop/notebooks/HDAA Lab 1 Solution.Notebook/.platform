@@ -1,0 +1,12 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Notebook",
+    "displayName": "HDAA Lab 1 Solution",
+    "description": "Synthetic HDAA educational workshop; live validation pending."
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "54fb583c-f783-502d-b583-18e308927a3c"
+  }
+}

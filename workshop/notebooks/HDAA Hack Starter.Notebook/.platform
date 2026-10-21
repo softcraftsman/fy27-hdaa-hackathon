@@ -1,0 +1,12 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Notebook",
+    "displayName": "HDAA Hack Starter",
+    "description": "Synthetic HDAA educational workshop; live validation pending."
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "06255359-0022-5e90-9886-ea0dc7fbb0ab"
+  }
+}
