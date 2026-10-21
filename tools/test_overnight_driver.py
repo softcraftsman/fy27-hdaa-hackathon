@@ -1,10 +1,47 @@
+from datetime import datetime, timedelta, timezone
+import json
+from pathlib import Path
+import subprocess
+import tempfile
+from types import SimpleNamespace
 import unittest
 from unittest.mock import Mock, patch
 
-from run_workshop_build import CapacityGuard, is_clean_capacity_rejection
+from run_workshop_build import CapacityGuard, drive, is_clean_capacity_rejection, wait_for_capacity
 
 
 class CapacityBoundaryTests(unittest.TestCase):
+    @patch("run_workshop_build.datetime")
+    @patch("run_workshop_build.time.monotonic", return_value=0)
+    @patch("run_workshop_build.time.sleep")
+    def test_resume_after_wall_clock_deadline_never_rechecks_capacity(self, sleep, clock, dates):
+        start = datetime(2026, 10, 21, tzinfo=timezone.utc)
+        dates.now.side_effect = [start, start + timedelta(hours=8)]
+        guard = Mock()
+        with self.assertRaises(TimeoutError):
+            wait_for_capacity(guard, 6 * 3600, start + timedelta(hours=6))
+        sleep.assert_called_once_with(60)
+        guard.ensure_active.assert_not_called()
+
+    @patch("run_workshop_build.CapacityGuard")
+    def test_cli_timeout_persists_blocked_journal_without_starting_a_probe(self, guard_type):
+        guard_type.return_value.ensure_active.side_effect = subprocess.TimeoutExpired(
+            ["az", "account", "get-access-token"], 120
+        )
+        with tempfile.TemporaryDirectory() as temporary:
+            args = SimpleNamespace(
+                output=Path(temporary) / "run", tenant="tenant", capacity="capacity",
+                workspace="workspace", retry_hours=6, vocabulary=Path(temporary),
+                parser_profile=Path(temporary) / "profile.json", sample=Path(temporary),
+                rehearse_bootstrap=False,
+            )
+            self.assertEqual(drive(args), 1)
+            state = json.loads((args.output / "state.json").read_text(encoding="utf-8"))
+        self.assertEqual(state["status"], "BLOCKED")
+        self.assertEqual(state["events"][-1]["error_class"], "TimeoutExpired")
+        self.assertFalse(any(event["event"] == "stage_started" for event in state["events"]))
+        self.assertIn("retry_deadline_utc", state)
+
     def test_only_clean_prejob_capacity_rejections_are_retried(self):
         evidence = {"checks": [
             {"check": "api_error", "http_status": 429, "error_code": "CapacityLimitExceeded"},

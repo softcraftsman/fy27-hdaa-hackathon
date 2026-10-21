@@ -50,6 +50,16 @@ The first current parser attempt was again rejected before execution with
 `CapacityLimitExceeded`; the approved F8 remained `Active`, so the driver entered
 its bounded 15-minute wait without scaling or cycling it.
 
+The overnight controller subsequently stopped after six clean pre-job capacity
+rejections. No parser notebook job was admitted, and no downstream build stage
+completed. Its isolated Azure CLI token request then timed out; the process
+reported a large elapsed-time jump, consistent with host suspension but not
+proof of its cause. The stopped process had loaded an earlier driver revision,
+so its stale `RUNNING` journal was corrected to `BLOCKED` after completion was
+observed. Current code journals token timeouts and checks both UTC and elapsed
+retry deadlines before checking capacity after a wait. The original retry
+window has elapsed; no replacement run was started.
+
 The 2,500-patient synthetic source population has been generated and passed
 local source-schema/reference checks across all 18 tables. Measured coverage:
 316 type-2-diabetes patients, all 316 with HbA1c; 64,447 numeric HbA1c observations

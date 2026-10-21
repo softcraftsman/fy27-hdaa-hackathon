@@ -2,7 +2,7 @@
 
 import argparse
 import base64
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 import json
 import os
 from pathlib import Path
@@ -100,6 +100,21 @@ def is_clean_capacity_rejection(report):
                     and entry.get("remaining_probe_item_count") == 0 for entry in checks))
 
 
+def retry_window_open(deadline, deadline_utc, seconds=0):
+    return (time.monotonic() + seconds < deadline
+            and datetime.now(timezone.utc) + timedelta(seconds=seconds) < deadline_utc)
+
+
+def wait_for_capacity(guard, deadline, deadline_utc):
+    for _ in range(15):
+        if not retry_window_open(deadline, deadline_utc, 60):
+            raise TimeoutError("Capacity retry window ended before the next wait interval.")
+        time.sleep(60)
+        if not retry_window_open(deadline, deadline_utc):
+            raise TimeoutError("Capacity retry window ended during suspension or waiting.")
+        guard.ensure_active()
+
+
 def drive(args):
     args.output.mkdir(parents=True, exist_ok=False)
     journal = {"status": "RUNNING", "started_utc": datetime.now(timezone.utc).isoformat(),
@@ -115,10 +130,14 @@ def drive(args):
 
     guard = CapacityGuard(args.tenant, args.capacity)
     deadline = time.monotonic() + args.retry_hours * 3600
+    deadline_utc = datetime.now(timezone.utc) + timedelta(hours=args.retry_hours)
+    journal["retry_deadline_utc"] = deadline_utc.isoformat()
 
     def stage(name, flags):
         attempt = 0
         while True:
+            if attempt and not retry_window_open(deadline, deadline_utc):
+                raise TimeoutError("Capacity retry window ended; no new attempt started.")
             event("capacity", **guard.ensure_active())
             attempt += 1
             report = args.output / f"{name}-{attempt}.json"
@@ -142,11 +161,9 @@ def drive(args):
                 event("stage_passed", stage=name)
                 return report
             evidence = json.loads(report.read_text(encoding="utf-8")) if report.exists() else {}
-            if is_clean_capacity_rejection(evidence) and time.monotonic() + 900 < deadline:
+            if is_clean_capacity_rejection(evidence) and retry_window_open(deadline, deadline_utc, 900):
                 event("waiting_capacity", stage=name, retry_seconds=900)
-                for _ in range(15):
-                    time.sleep(60)
-                    guard.ensure_active()
+                wait_for_capacity(guard, deadline, deadline_utc)
                 continue
             journal["stages"][name] = {"status": "FAIL", "report": str(report)}
             raise RuntimeError("Build stage failed or capacity retry window ended: " + name)

@@ -28,6 +28,10 @@ The driver retries only pre-job capacity rejections with verified cleanup.
 It does not retry semantic failures, blindly replay ambiguous mutations, or
 start another full load after clinical validation fails. Retry time is bounded
 by `--retry-hours` (six hours by default, maximum twelve).
+The journal records an absolute UTC retry deadline as well as checking elapsed
+time. If the development computer sleeps past that deadline, waking does not
+start another capacity check or extend the retry budget. Azure CLI token
+timeouts stop the controller with a persisted `BLOCKED` state.
 
 Each invocation writes a new local evidence directory:
 
